@@ -11,8 +11,18 @@ var camera
 
 var door_interact = false
 
+var sfxPlaying = false
 
-	
+
+func play_footstep():
+	if is_on_floor():
+		sfxPlaying = true
+		$AudioStreamPlayer3D.stream = Vars.sfx_footstep
+		$AudioStreamPlayer3D.play()
+		await $AudioStreamPlayer3D.finished
+		sfxPlaying = false
+		
+
 func _ready():
 	flashlight_on = false
 	$Head/Camera3D/flashlight.visible = flashlight_on
@@ -31,10 +41,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if door_interact:
 			if get_tree().current_scene.name == "Node3D":
+				$AudioStreamPlayer3D.stream = Vars.sfx_dooropen
+				$AudioStreamPlayer3D.play()
+				await $AudioStreamPlayer3D.finished
 				get_tree().change_scene_to_file("res://house_interior.tscn")
 			elif get_tree().current_scene.name == "HouseInterior":
+				$AudioStreamPlayer3D.stream = Vars.sfx_doorclose
+				$AudioStreamPlayer3D.play()
+				await $AudioStreamPlayer3D.finished
 				get_tree().change_scene_to_file("res://node_3d.tscn")
-		
+				
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -50,10 +66,12 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * get_move_speed()
 		velocity.z = direction.z * get_move_speed()
+		if !sfxPlaying:
+			play_footstep()
 	else:
 		velocity.x = move_toward(velocity.x, 0, get_move_speed())
 		velocity.z = move_toward(velocity.z, 0, get_move_speed())
-
+		
 	move_and_slide()
 	
 func _unhandled_input(event):

@@ -25,3 +25,6 @@ transform = Transform3D(1, 0, 0, 0, 0.9997794, 0.021004975, 0, -0.021004975, 0.9
 light_energy = 3.621
 spot_range = 34.506638
 spot_angle = 36.24643
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1690856384]
+volume_db = 0.001
