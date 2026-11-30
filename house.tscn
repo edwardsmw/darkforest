@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://2j4ym8cl6w5a"]
+
+[ext_resource type="PackedScene" uid="uid://b65suujukgebl" path="res://house.glb" id="1_hfkix"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2ds7"]
+size = Vector3(13.027527, 2.9085693, 13.055908)
+
+[node name="house" unique_id=410358935 instance=ExtResource("1_hfkix")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" parent_id_path=PackedInt32Array(522552987) index="0" unique_id=1862449636]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=768420254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.490448, 0.46063232, -5.4764404)
+shape = SubResource("BoxShape3D_v2ds7")

@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://di5t7mhdwyiun"]
+
+[ext_resource type="PackedScene" uid="uid://cvr2w3bik75n7" path="res://octahedron.glb" id="1_wy6m8"]
+[ext_resource type="Script" uid="uid://cv8q0cbvjjd87" path="res://tetrahedron.gd" id="2_v5l40"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5l40"]
+resource_name = "Material.003"
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(0.08370325, 0.48966753, 0, 1)
+roughness = 0.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_83jr3"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAACAAQAAwAEAAIAAAAFAAEAAwABAAUAAAAEAAUAAwAFAAQA"),
+"name": "Material.003",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("/3////9/AAD/f/9/AAAAAP///3//fwAA/38AAP9/AAD/f/9///8AAAAA/3//fwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_llmil"]
+resource_name = "octahedron_Solid_002"
+_surfaces = [{
+"aabb": AABB(-1, -1, -1, 2, 2, 2),
+"format": 34896613383,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQAWABcA"),
+"material": SubResource("StandardMaterial3D_v5l40"),
+"name": "Material.003",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/3////9/BOX/f/9/AAAE5f///3//fwTl/3////9/lvEAAP9//3+W8f9//38AAJbx/3////9/SsD/f/9///9KwAAA/3//f0rA/3////9/h/b///9//3+H9v9//3///4f2/38AAP9/Gvv///9//38a+/9//38AABr7/38AAP9/k+H/f/9/AACT4QAA/3//f5Ph/38AAP9/rMgAAP9//3+syP9//3///6zI/38AAP9/veP/f/9///+94////3//f73j/7//P/+//z//v/8/jWRBwo1kQcKNZEHCRIc4t0SHOLdEhzi3m558l5uefJebnnyXrij6yq4o+squKPrKTlhe9E5YXvROWF70/z//v/8//7//P/+/14++WdePvlnXj75Z")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_83jr3")
+
+[node name="octahedron" unique_id=1394608389 instance=ExtResource("1_wy6m8")]
+script = ExtResource("2_v5l40")
+
+[node name="Solid_002" parent="." index="0" unique_id=508125241]
+mesh = SubResource("ArrayMesh_llmil")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="1" unique_id=1492265387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7033839, 0)
+light_color = Color(0.09411765, 0.38039216, 0.101960786, 1)

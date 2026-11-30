@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://gtqxf4bkjwgb"]
+
+[ext_resource type="Script" uid="uid://dvpw6ydcbjq36" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v2ds7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_v2ds7"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1596287311]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=396788196]
+shape = SubResource("CapsuleShape3D_v2ds7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1056078900]
+mesh = SubResource("CapsuleMesh_v2ds7")
+
+[node name="Head" type="Node3D" parent="." unique_id=13145522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8413061, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=984636512]
+
+[node name="flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=1973421130]
+transform = Transform3D(1, 0, 0, 0, 0.9997794, 0.021004975, 0, -0.021004975, 0.9997794, 0, 0, 0)
+light_energy = 3.621
+spot_range = 34.506638
+spot_angle = 36.24643

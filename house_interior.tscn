@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cl8e3ju4v60ar"]
+
+[ext_resource type="PackedScene" uid="uid://cbfipn05avcj5" path="res://house_interior.glb" id="1_johsd"]
+[ext_resource type="PackedScene" uid="uid://gtqxf4bkjwgb" path="res://player.tscn" id="2_7try2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v2ds7"]
+size = Vector3(20.811768, 0.87109375, 20.49945)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uegmi"]
+size = Vector3(1, 4.998535, 20.265076)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1pia"]
+size = Vector3(1.5779724, 2.966919, 1.5878906)
+
+[node name="HouseInterior" type="Node3D" unique_id=727074200]
+
+[node name="house_interior" parent="." unique_id=831157400 instance=ExtResource("1_johsd")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="house_interior" unique_id=1427615887]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house_interior/StaticBody3D" unique_id=1531782087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.905884, -0.4321289, 9.749725)
+shape = SubResource("BoxShape3D_v2ds7")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="house_interior/StaticBody3D" unique_id=1406366082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50143266, 1.9992676, 9.817139)
+shape = SubResource("BoxShape3D_uegmi")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="house_interior/StaticBody3D" unique_id=716639235]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.090366, 2.0042458, 20.501762)
+shape = SubResource("BoxShape3D_uegmi")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="house_interior/StaticBody3D" unique_id=443436221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.196568, 1.9562769, -0.4818821)
+shape = SubResource("BoxShape3D_uegmi")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="house_interior/StaticBody3D" unique_id=1607882115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.505686, 2.0522146, 9.698473)
+shape = SubResource("BoxShape3D_uegmi")
+
+[node name="Area3D_interior" type="Area3D" parent="house_interior" unique_id=160385525]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house_interior/Area3D_interior" unique_id=83242659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.980589, 1.4839377, 0.7556312)
+shape = SubResource("BoxShape3D_d1pia")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="house_interior" unique_id=1188542998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.739409, 2.9718218, 11.108935)
+light_energy = 10.379
+omni_range = 14.982279
+
+[node name="Player" parent="." unique_id=1596287311 instance=ExtResource("2_7try2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.892993, 0.79853535, 2.443441)
+
+[connection signal="body_entered" from="house_interior/Area3D_interior" to="Player" method="_on_area_3d_interior_body_entered"]
+[connection signal="body_exited" from="house_interior/Area3D_interior" to="Player" method="_on_area_3d_interior_body_exited"]
