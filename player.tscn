@@ -19,6 +19,7 @@ mesh = SubResource("CapsuleMesh_v2ds7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8413061, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=984636512]
+far = 750.0
 
 [node name="flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=1973421130]
 transform = Transform3D(1, 0, 0, 0, 0.9997794, 0.021004975, 0, -0.021004975, 0.9997794, 0, 0, 0)

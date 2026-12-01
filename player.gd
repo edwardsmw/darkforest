@@ -104,3 +104,6 @@ func _on_area_3d_interior_body_entered(body: Node3D) -> void:
 
 func _on_area_3d_interior_body_exited(body: Node3D) -> void:
 	door_interact = false
+	
+	
+	
