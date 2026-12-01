@@ -39,7 +39,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 86.6
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1784229464]
 transform = Transform3D(-0.45716268, 0.7329926, 0.50371027, -0.16460137, -0.6263062, 0.76200205, 0.87401855, 0.2654475, 0.40697542, 154.86072, 155.05418, -8.16156)
 light_color = Color(0.84927446, 0.92895895, 0.9999904, 1)
-light_energy = 5.101
+light_energy = 0.01
 light_indirect_energy = 0.0
 light_specular = 0.0
 
