@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dujns2rsva4cu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5qy7q"]
+bounce = 0.64
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_v2ds7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uegmi"]
+albedo_color = Color(0.6455512, 2.5629624e-06, 4.813075e-07, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_v2ds7"]
+material = SubResource("StandardMaterial3D_uegmi")
+
+[node name="sphere" type="RigidBody3D" unique_id=556139888]
+physics_material_override = SubResource("PhysicsMaterial_5qy7q")
+contact_monitor = true
+max_contacts_reported = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=871347513]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+shape = SubResource("SphereShape3D_v2ds7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=645347191]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("SphereMesh_v2ds7")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=253604297]

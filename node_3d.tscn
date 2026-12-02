@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://2j4ym8cl6w5a" path="res://house.tscn" id="3_a0tk4"]
 [ext_resource type="PackedScene" uid="uid://djiha2k8gs215" path="res://tree.tscn" id="5_jka67"]
 [ext_resource type="PackedScene" uid="uid://dmb8m2t3v87e3" path="res://terrain.tscn" id="11_tereu"]
+[ext_resource type="PackedScene" uid="uid://dujns2rsva4cu" path="res://sphere.tscn" id="12_imku0"]
+[ext_resource type="Script" uid="uid://c8gai6q2bh6eq" path="res://sphere.gd" id="13_wlxy5"]
 [ext_resource type="PackedScene" uid="uid://bicwwdj8kyche" path="res://tetrahedron.tscn" id="19_ealrb"]
 [ext_resource type="PackedScene" uid="uid://m7ht4061e35n" path="res://cube.tscn" id="20_s0gvp"]
 [ext_resource type="Script" uid="uid://cv8q0cbvjjd87" path="res://tetrahedron.gd" id="21_5t8nk"]
@@ -26748,6 +26750,10 @@ shape = SubResource("BoxShape3D_v2ds7")
 
 [node name="terrain" parent="." unique_id=416562412 instance=ExtResource("11_tereu")]
 transform = Transform3D(-4.3711385e-05, 0, -999.99994, 0, 999.99994, 0, 999.99994, 0, -4.3711385e-05, 210.53969, 0.31036377, 190.62556)
+
+[node name="sphere" parent="." unique_id=602125474 instance=ExtResource("12_imku0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -357.72986, 60.90868, 750.13837)
+script = ExtResource("13_wlxy5")
 
 [connection signal="body_entered" from="Area3D" to="Player" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Area3D" to="Player" method="_on_area_3d_body_exited"]

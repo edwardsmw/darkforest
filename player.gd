@@ -10,9 +10,7 @@ var MOUSE_SENSITIVITY = 0.01
 var camera
 
 var door_interact = false
-
 var sfxPlaying = false
-
 
 func play_footstep():
 	if is_on_floor():

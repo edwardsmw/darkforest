@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bqvwuhqdn6tor"]
+
+[ext_resource type="Script" uid="uid://klpy37vxah8f" path="res://dead.gd" id="1_8f3xj"]
+[ext_resource type="Texture2D" uid="uid://cdhp0mpyvjij6" path="res://Operation_Upshot-Knothole_-_Badger_001.jpg" id="2_unegr"]
+
+[node name="Control" type="Control" unique_id=1601893529]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8f3xj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1734979654]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=923696718]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=944437147]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=541215726]
+
+[node name="OperationUpshotKnotholeBadger001" type="Sprite2D" parent="." unique_id=1296904520]
+position = Vector2(1, 37)
+scale = Vector2(0.8508771, 0.63996387)
+texture = ExtResource("2_unegr")
