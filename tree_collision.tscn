@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://iywcl0f5t3ty"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_digc5"]
+height = 4.587265
+radius = 2.1645508
+
+[node name="Node3D" type="Node3D" unique_id=849991726]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1695321399]
+transform = Transform3D(0.33145645, 0, 0, 0, 0.33145645, 0, 0, 0, 0.33145645, 0, 16.607925, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=287034758]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.023957027, -45.575363, -0.024530264)
+shape = SubResource("CylinderShape3D_digc5")

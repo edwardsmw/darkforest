@@ -46,13 +46,11 @@ data = PackedVector3Array(-0.57739997, -0.57739997, 0.57739997, 0.57739997, -0.5
 
 [node name="cube" unique_id=1652831854 instance=ExtResource("1_jbd7x")]
 
-[node name="Solid_001" parent="." index="0" unique_id=1272966465]
-visible = false
+[node name="Solid_001" parent="." index="0" unique_id=1638436047]
 mesh = SubResource("ArrayMesh_n65sj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." index="1" unique_id=1666006436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39935958, 0)
-visible = false
 light_color = Color(3.3691526e-06, 0, 0.7734078, 1)
 
 [node name="StaticBody3D" type="Area3D" parent="." index="2" unique_id=1624059593]

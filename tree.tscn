@@ -7,9 +7,11 @@ height = 4.587265
 radius = 0.7636719
 
 [node name="tree" unique_id=413777807 instance=ExtResource("1_brfkd")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="tree_001" parent_id_path=PackedInt32Array(1675631984) index="0" unique_id=60617273]
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=60617273]
+transform = Transform3D(0.33145645, 0, 0, 0, 0.33145645, 0, 0, 0, 0.33145645, 0, 16.607925, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="tree_001/StaticBody3D" index="0" unique_id=76602486]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=76602486]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.023957027, -45.575363, -0.024530264)
 shape = SubResource("CylinderShape3D_v2ds7")
