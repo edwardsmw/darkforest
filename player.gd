@@ -39,14 +39,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if door_interact:
 			if get_tree().current_scene.name == "Node3D":
-				$AudioStreamPlayer3D.stream = Vars.sfx_dooropen
-				$AudioStreamPlayer3D.play()
-				await $AudioStreamPlayer3D.finished
+				Vars.lastScene = "main"
 				get_tree().change_scene_to_file("res://house_interior.tscn")
 			elif get_tree().current_scene.name == "HouseInterior":
-				$AudioStreamPlayer3D.stream = Vars.sfx_doorclose
-				$AudioStreamPlayer3D.play()
-				await $AudioStreamPlayer3D.finished
+				Vars.lastScene = "house"
 				get_tree().change_scene_to_file("res://node_3d.tscn")
 				
 	# Add the gravity.

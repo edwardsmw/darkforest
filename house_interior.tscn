@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cl8e3ju4v60ar"]
 
 [ext_resource type="PackedScene" uid="uid://cbfipn05avcj5" path="res://house_interior.glb" id="1_johsd"]
+[ext_resource type="Script" uid="uid://exddos8hfcol" path="res://house_interior.gd" id="1_syt6q"]
 [ext_resource type="PackedScene" uid="uid://gtqxf4bkjwgb" path="res://player.tscn" id="2_7try2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v2ds7"]
@@ -13,6 +14,7 @@ size = Vector3(1, 4.998535, 20.265076)
 size = Vector3(1.5779724, 2.966919, 1.5878906)
 
 [node name="HouseInterior" type="Node3D" unique_id=727074200]
+script = ExtResource("1_syt6q")
 
 [node name="house_interior" parent="." unique_id=831157400 instance=ExtResource("1_johsd")]
 
@@ -51,6 +53,8 @@ omni_range = 14.982279
 
 [node name="Player" parent="." unique_id=1596287311 instance=ExtResource("2_7try2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9.892993, 0.79853535, 2.443441)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2013635932]
 
 [connection signal="body_entered" from="house_interior/Area3D_interior" to="Player" method="_on_area_3d_interior_body_entered"]
 [connection signal="body_exited" from="house_interior/Area3D_interior" to="Player" method="_on_area_3d_interior_body_exited"]

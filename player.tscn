@@ -28,4 +28,3 @@ spot_range = 34.506638
 spot_angle = 36.24643
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1690856384]
-volume_db = 0.001
